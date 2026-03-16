@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Brainrot Clicker</title>
+
+<style>
+body{
+font-family:Arial;
+background:#111;
+color:white;
+text-align:center;
+}
+
+h1{
+color:#00ffcc;
+}
+
+button{
+padding:15px;
+margin:10px;
+font-size:18px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+#click{
+background:#ff2e63;
+color:white;
+font-size:25px;
+}
+
+.shop{
+background:#222;
+padding:20px;
+margin:20px;
+border-radius:15px;
+}
+
+.buy{
+background:#08d9d6;
+}
+
+.premium{
+background:gold;
+color:black;
+}
+
+.donate{
+background:#00ff00;
+color:black;
+}
+
+.ad{
+background:#333;
+padding:20px;
+margin:20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🧠 Brainrot Clicker</h1>
+
+<div class="ad">
+<h3>Publicidad</h3>
+<p>Aquí aparecerán anuncios cuando conectes AdSense</p>
+</div>
+
+<h2>Monedas: <span id="coins">0</span></h2>
+
+<button id="click" onclick="clickBrainrot()">
+Tocar Brainrot
+</button>
+
+<div class="shop">
+<h2>🛒 Tienda</h2>
+
+<button class="buy" onclick="buyUpgrade()">
+Upgrade x2 (50 monedas)
+</button>
+
+<button class="buy" onclick="autoClicker()">
+Auto Brainrot (100 monedas)
+</button>
+
+</div>
+
+<div class="shop">
+
+<h2>💎 Versión Premium</h2>
+
+<p>Ventajas:</p>
+
+<p>⚡ monedas x5</p>
+<p>🎨 skins especiales</p>
+<p>🚀 más velocidad</p>
+
+<a href="LINK_DE_PAGO_MERCADOPAGO">
+<button class="premium">
+Comprar Premium
+</button>
+</a>
+
+</div>
+
+<div class="shop">
+
+<h2>❤️ Donaciones al creador</h2>
+
+<p>Apoya el desarrollo del juego</p>
+
+<a href="LINK_DONACION_MERCADOPAGO">
+<button class="donate">
+Donar
+</button>
+</a>
+
+</div>
+
+<script>
+
+let coins = 0
+let power = 1
+
+function clickBrainrot(){
+
+coins += power
+
+document.getElementById("coins").innerText = coins
+
+}
+
+function buyUpgrade(){
+
+if(coins >= 50){
+
+coins -= 50
+
+power = power * 2
+
+document.getElementById("coins").innerText = coins
+
+alert("Upgrade comprado!")
+
+}
+
+}
+
+function autoClicker(){
+
+if(coins >= 100){
+
+coins -= 100
+
+setInterval(function(){
+
+coins += power
+
+document.getElementById("coins").innerText = coins
+
+},1000)
+
+}
+
+}
+
+</script>
+
+</body>
+  </html>
